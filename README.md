@@ -33,6 +33,18 @@ Le [rapport complet](docs/rapport.pdf) décrit la conception, les 17 tests et le
 |---|---|
 | ![Portail](docs/images/portail-accueil.png) | ![TransExpress](docs/images/login-transexpress.png) |
 
+## Les règles de gouvernance
+
+Les règles midPoint sont écrites en XML et **[expliquées une par une ici](midpoint/README.md)**.
+
+| Règle | Effet | Fichier |
+|---|---|---|
+| Le statut décide de l'accès | Un départ supprime le compte | [hr-resource.xml](midpoint/hr-resource.xml) |
+| Le poste donne le rôle | Un changement de poste retire les anciens droits | [roles-and-rules.xml](midpoint/roles-and-rules.xml) |
+| Séparation des tâches | Personne ne crée et ne valide un même paiement | [separation-of-duties.xml](midpoint/separation-of-duties.xml) |
+| Approbation | Un accès exceptionnel exige un accord | [sales-approval.xml](midpoint/sales-approval.xml) |
+| Revue des accès | Un accès devenu inutile est retiré | [access-review.xml](midpoint/access-review.xml) |
+
 ## Contenu du dépôt
 
 | Dossier | Contenu |
