@@ -1,0 +1,32 @@
+dn: cn=employee,ou=groups,dc=atlasshop,dc=test
+objectClass: groupOfUniqueNames
+cn: employee
+uniqueMember: cn=admin,dc=atlasshop,dc=test
+uniqueMember: uid=s.alami,ou=people,dc=atlasshop,dc=test
+
+dn: cn=hr,ou=groups,dc=atlasshop,dc=test
+objectClass: groupOfUniqueNames
+cn: hr
+uniqueMember: cn=admin,dc=atlasshop,dc=test
+uniqueMember: uid=s.alami,ou=people,dc=atlasshop,dc=test
+
+dn: cn=finance-clerk,ou=groups,dc=atlasshop,dc=test
+objectClass: groupOfUniqueNames
+cn: finance-clerk
+uniqueMember: cn=admin,dc=atlasshop,dc=test
+
+dn: cn=finance-manager,ou=groups,dc=atlasshop,dc=test
+objectClass: groupOfUniqueNames
+cn: finance-manager
+uniqueMember: cn=admin,dc=atlasshop,dc=test
+
+dn: cn=sales,ou=groups,dc=atlasshop,dc=test
+objectClass: groupOfUniqueNames
+cn: sales
+uniqueMember: cn=admin,dc=atlasshop,dc=test
+
+dn: cn=it-admin,ou=groups,dc=atlasshop,dc=test
+objectClass: groupOfUniqueNames
+cn: it-admin
+uniqueMember: cn=admin,dc=atlasshop,dc=test
+

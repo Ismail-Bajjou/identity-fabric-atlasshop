@@ -1,0 +1,17 @@
+# Secrets : ne jamais publier
+.env
+.env.*
+!.env.example
+backup/
+*-local.xml
+*.dump
+*.jceks
+
+# Captures originales (données personnelles possibles)
+captures/
+
+# Fichiers générés ou téléchargés
+node_modules/
+*.zip
+atlasshop-saml.xml
+Screens/

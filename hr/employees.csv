@@ -1,0 +1,8 @@
+employeeNumber,username,firstName,lastName,email,department,jobTitle,status
+1001,s.alami,Salma,Alami,s.alami@atlasshop.test,HR,HR Officer,active
+1002,y.bennani,Youssef,Bennani,y.bennani@atlasshop.test,Sales,Sales Representative,left
+1003,n.idrissi,Nadia,Idrissi,n.idrissi@atlasshop.test,Finance,Finance Manager,active
+1004,k.tazi,Karim,Tazi,k.tazi@atlasshop.test,Sales,Sales Representative,active
+1005,i.chraibi,Imane,Chraibi,i.chraibi@atlasshop.test,Sales,Sales Representative,active
+1006,o.fassi,Omar,Fassi,o.fassi@atlasshop.test,IT,IT Administrator,active
+1007,h.benali,Hajar,Benali,h.benali@atlasshop.test,Sales,Sales Representative,active

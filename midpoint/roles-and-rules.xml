@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AtlasShop: roles, employee rules, and the HR connection updated to use them -->
+<objects xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+         xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+         xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3">
+    <role oid="a71a5000-0000-4000-8000-000000000101">
+        <name>employee</name>
+        <description>Basic access for everyone at AtlasShop</description>
+        <displayName>Employee</displayName>
+        <identifier>employee</identifier>
+        <inducement>
+            <construction>
+                <resourceRef oid="a71a5000-0000-4000-8000-000000000002" type="ResourceType"/>
+                <kind>account</kind>
+                <intent>default</intent>
+                <association>
+                    <ref>ri:group</ref>
+                    <outbound>
+                        <strength>strong</strength>
+                        <expression>
+                            <associationTargetSearch>
+                                <filter>
+                                    <q:text>attributes/ri:cn = "employee"</q:text>
+                                </filter>
+                                <searchStrategy>onResourceIfNeeded</searchStrategy>
+                            </associationTargetSearch>
+                        </expression>
+                    </outbound>
+                </association>
+            </construction>
+        </inducement>
+    </role>
+
+    <role oid="a71a5000-0000-4000-8000-000000000102">
+        <name>hr</name>
+        <description>HR files</description>
+        <displayName>HR Officer</displayName>
+        <identifier>hr</identifier>
+        <inducement>
+            <construction>
+                <resourceRef oid="a71a5000-0000-4000-8000-000000000002" type="ResourceType"/>
+                <kind>account</kind>
+                <intent>default</intent>
+                <association>
+                    <ref>ri:group</ref>
+                    <outbound>
+                        <strength>strong</strength>
+                        <expression>
+                            <associationTargetSearch>
+                                <filter>
+                                    <q:text>attributes/ri:cn = "hr"</q:text>
+                                </filter>
+                                <searchStrategy>onResourceIfNeeded</searchStrategy>
+                            </associationTargetSearch>
+                        </expression>
+                    </outbound>
+                </association>
+            </construction>
+        </inducement>
+    </role>
+
+    <role oid="a71a5000-0000-4000-8000-000000000103">
+        <name>finance-clerk</name>
+        <description>Create payments</description>
+        <displayName>Finance Clerk</displayName>
+        <identifier>finance-clerk</identifier>
+        <inducement>
+            <construction>
+                <resourceRef oid="a71a5000-0000-4000-8000-000000000002" type="ResourceType"/>
+                <kind>account</kind>
+                <intent>default</intent>
+                <association>
+                    <ref>ri:group</ref>
+                    <outbound>
+                        <strength>strong</strength>
+                        <expression>
+                            <associationTargetSearch>
+                                <filter>
+                                    <q:text>attributes/ri:cn = "finance-clerk"</q:text>
+                                </filter>
+                                <searchStrategy>onResourceIfNeeded</searchStrategy>
+                            </associationTargetSearch>
+                        </expression>
+                    </outbound>
+                </association>
+            </construction>
+        </inducement>
+    </role>
+
+    <role oid="a71a5000-0000-4000-8000-000000000104">
+        <name>finance-manager</name>
+        <description>Approve payments</description>
+        <displayName>Finance Manager</displayName>
+        <identifier>finance-manager</identifier>
+        <inducement>
+            <construction>
+                <resourceRef oid="a71a5000-0000-4000-8000-000000000002" type="ResourceType"/>
+                <kind>account</kind>
+                <intent>default</intent>
+                <association>
+                    <ref>ri:group</ref>
+                    <outbound>
+                        <strength>strong</strength>
+                        <expression>
+                            <associationTargetSearch>
+                                <filter>
+                                    <q:text>attributes/ri:cn = "finance-manager"</q:text>
+                                </filter>
+                                <searchStrategy>onResourceIfNeeded</searchStrategy>
+                            </associationTargetSearch>
+                        </expression>
+                    </outbound>
+                </association>
+            </construction>
+        </inducement>
+    </role>
+
+    <role oid="a71a5000-0000-4000-8000-000000000105">
+        <name>sales</name>
+        <description>Orders and deliveries</description>
+        <displayName>Sales Representative</displayName>
+        <identifier>sales</identifier>
+        <inducement>
+            <construction>
+                <resourceRef oid="a71a5000-0000-4000-8000-000000000002" type="ResourceType"/>
+                <kind>account</kind>
+                <intent>default</intent>
+                <association>
+                    <ref>ri:group</ref>
+                    <outbound>
+                        <strength>strong</strength>
+                        <expression>
+                            <associationTargetSearch>
+                                <filter>
+                                    <q:text>attributes/ri:cn = "sales"</q:text>
+                                </filter>
+                                <searchStrategy>onResourceIfNeeded</searchStrategy>
+                            </associationTargetSearch>
+                        </expression>
+                    </outbound>
+                </association>
+            </construction>
+        </inducement>
+    </role>
+
+    <role oid="a71a5000-0000-4000-8000-000000000106">
+        <name>it-admin</name>
+        <description>User administration</description>
+        <displayName>IT Administrator</displayName>
+        <identifier>it-admin</identifier>
+        <inducement>
+            <construction>
+                <resourceRef oid="a71a5000-0000-4000-8000-000000000002" type="ResourceType"/>
+                <kind>account</kind>
+                <intent>default</intent>
+                <association>
+                    <ref>ri:group</ref>
+                    <outbound>
+                        <strength>strong</strength>
+                        <expression>
+                            <associationTargetSearch>
+                                <filter>
+                                    <q:text>attributes/ri:cn = "it-admin"</q:text>
+                                </filter>
+                                <searchStrategy>onResourceIfNeeded</searchStrategy>
+                            </associationTargetSearch>
+                        </expression>
+                    </outbound>
+                </association>
+            </construction>
+        </inducement>
+    </role>
+
+    <objectTemplate oid="a71a5000-0000-4000-8000-000000000201">
+        <name>AtlasShop employee rules</name>
+        <description>Builds the full name and gives the role that matches the job title</description>
+        <item>
+            <ref>fullName</ref>
+            <mapping>
+                <name>build-full-name</name>
+                <strength>strong</strength>
+                <source><path>givenName</path></source>
+                <source><path>familyName</path></source>
+                <expression>
+                    <script><code>basic.concatName(givenName, familyName)</code></script>
+                </expression>
+            </mapping>
+        </item>
+        <item>
+            <ref>assignment</ref>
+            <mapping>
+                <name>job-title-to-role</name>
+                <strength>strong</strength>
+                <source><path>title</path></source>
+                <expression>
+                    <assignmentTargetSearch>
+                        <targetType>RoleType</targetType>
+                        <filter>
+                            <q:equal>
+                                <q:path>identifier</q:path>
+                                <expression>
+                                    <script>
+                                        <code>
+                                            def roles = ['HR Officer': 'hr', 'Finance Clerk': 'finance-clerk', 'Finance Manager': 'finance-manager', 'Sales Representative': 'sales', 'IT Administrator': 'it-admin']
+                                            return roles[basic.stringify(title)] ?: 'no-role-for-this-job'
+                                        </code>
+                                    </script>
+                                </expression>
+                            </q:equal>
+                        </filter>
+                        <populate>
+                            <populateItem>
+                                <expression><value>hr-job</value></expression>
+                                <target><path>subtype</path></target>
+                            </populateItem>
+                        </populate>
+                    </assignmentTargetSearch>
+                </expression>
+                <target>
+                    <set>
+                        <condition>
+                            <script><code>input?.subtype?.contains('hr-job')</code></script>
+                        </condition>
+                    </set>
+                </target>
+            </mapping>
+        </item>
+    </objectTemplate>
+
+    <archetype oid="a71a5000-0000-4000-8000-000000000202">
+        <name>AtlasShop Employee</name>
+        <description>Every person who comes from the HR file</description>
+        <archetypePolicy>
+            <display>
+                <label>Employee</label>
+                <pluralLabel>Employees</pluralLabel>
+                <icon><cssClass>fa fa-user</cssClass><color>green</color></icon>
+            </display>
+            <objectTemplateRef oid="a71a5000-0000-4000-8000-000000000201" type="ObjectTemplateType"/>
+        </archetypePolicy>
+        <assignment>
+            <assignmentRelation><holderType>UserType</holderType></assignmentRelation>
+        </assignment>
+        <inducement>
+            <description>Everyone gets the basic employee role</description>
+            <targetRef oid="a71a5000-0000-4000-8000-000000000101" type="RoleType"/>
+        </inducement>
+    </archetype>
+
+    <resource oid="a71a5000-0000-4000-8000-000000000001">
+    <name>HR file</name>
+    <description>Reads hr/employees.csv</description>
+    <lifecycleState>active</lifecycleState>
+    <connectorRef type="ConnectorType">
+        <filter>
+            <q:text>connectorType = "com.evolveum.polygon.connector.csv.CsvConnector" and available = "true"</q:text>
+        </filter>
+    </connectorRef>
+    <connectorConfiguration xmlns:icfc="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/connector-schema-3">
+        <icfc:configurationProperties xmlns:cfg="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/bundle/com.evolveum.polygon.connector-csv/com.evolveum.polygon.connector.csv.CsvConnector">
+            <cfg:filePath>/opt/hr/employees.csv</cfg:filePath>
+            <cfg:encoding>utf-8</cfg:encoding>
+            <cfg:fieldDelimiter>,</cfg:fieldDelimiter>
+            <cfg:uniqueAttribute>employeeNumber</cfg:uniqueAttribute>
+        </icfc:configurationProperties>
+    </connectorConfiguration>
+    <schema>
+        <generationConstraints>
+            <generateObjectClass>ri:AccountObjectClass</generateObjectClass>
+        </generationConstraints>
+    </schema>
+    <schemaHandling>
+        <objectType>
+            <kind>account</kind>
+            <intent>default</intent>
+            <displayName>Employee</displayName>
+            <default>true</default>
+            <delineation>
+                <objectClass>ri:AccountObjectClass</objectClass>
+            </delineation>
+            <focus>
+                <type>UserType</type>
+                <archetypeRef oid="a71a5000-0000-4000-8000-000000000202" type="ArchetypeType"/>
+            </focus>
+            <attribute>
+                <ref>ri:employeeNumber</ref>
+                <correlator>
+                    <focusItem>personalNumber</focusItem>
+                </correlator>
+                <inbound>
+                    <name>employeeNumber-to-personalNumber</name>
+                    <strength>strong</strength>
+                    <target><path>personalNumber</path></target>
+                </inbound>
+            </attribute>
+            <attribute>
+                <ref>ri:username</ref>
+                <inbound>
+                    <name>username-to-name</name>
+                    <strength>strong</strength>
+                    <target><path>name</path></target>
+                </inbound>
+            </attribute>
+            <attribute>
+                <ref>ri:firstName</ref>
+                <inbound>
+                    <name>firstName-to-givenName</name>
+                    <strength>strong</strength>
+                    <target><path>givenName</path></target>
+                </inbound>
+            </attribute>
+            <attribute>
+                <ref>ri:lastName</ref>
+                <inbound>
+                    <name>lastName-to-familyName</name>
+                    <strength>strong</strength>
+                    <target><path>familyName</path></target>
+                </inbound>
+            </attribute>
+            <attribute>
+                <ref>ri:email</ref>
+                <inbound>
+                    <name>email-to-emailAddress</name>
+                    <strength>strong</strength>
+                    <target><path>emailAddress</path></target>
+                </inbound>
+            </attribute>
+            <attribute>
+                <ref>ri:department</ref>
+                <inbound>
+                    <name>department-to-organizationalUnit</name>
+                    <strength>strong</strength>
+                    <target><path>organizationalUnit</path></target>
+                </inbound>
+            </attribute>
+            <attribute>
+                <ref>ri:jobTitle</ref>
+                <inbound>
+                    <name>jobTitle-to-title</name>
+                    <strength>strong</strength>
+                    <target><path>title</path></target>
+                </inbound>
+            </attribute>
+            <attribute>
+                <ref>ri:status</ref>
+                <inbound>
+                    <name>status-to-lifecycleState</name>
+                    <description>Anything other than "active" removes the person's access</description>
+                    <strength>strong</strength>
+                    <expression>
+                        <script>
+                            <code>input == 'active' ? 'active' : 'archived'</code>
+                        </script>
+                    </expression>
+                    <target><path>lifecycleState</path></target>
+                </inbound>
+            </attribute>
+            <synchronization>
+                <reaction>
+                    <situation>unmatched</situation>
+                    <actions><addFocus/></actions>
+                </reaction>
+                <reaction>
+                    <situation>unlinked</situation>
+                    <actions><link/></actions>
+                </reaction>
+                <reaction>
+                    <situation>linked</situation>
+                    <actions><synchronize/></actions>
+                </reaction>
+            </synchronization>
+        </objectType>
+    </schemaHandling>
+</resource>
+</objects>

@@ -1,0 +1,133 @@
+services:
+  keycloak-db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: keycloak
+      POSTGRES_PASSWORD: ${KC_DB_PASSWORD}
+    volumes:
+      - keycloak_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U keycloak"]
+      interval: 5s
+      retries: 10
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.4
+    command: start-dev
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://keycloak-db:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${KC_DB_PASSWORD}
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD}
+      KC_HOSTNAME: http://localhost:8080
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+    volumes:
+      - ./themes:/opt/keycloak/themes:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      keycloak-db:
+        condition: service_healthy
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "127.0.0.1:3025:8025"
+
+  openldap:
+    image: osixia/openldap:1.5.0
+    environment:
+      LDAP_ORGANISATION: AtlasShop
+      LDAP_DOMAIN: atlasshop.test
+      LDAP_ADMIN_PASSWORD: ${LDAP_ADMIN_PASSWORD}
+      LDAP_TLS: "false"
+    volumes:
+      - ldap_data:/var/lib/ldap
+      - ldap_config:/etc/ldap/slapd.d
+
+  portal:
+    build: ./portal
+    volumes:
+      - ./hr:/app/hr:ro
+    environment:
+      CLIENT_SECRET: ${PORTAL_CLIENT_SECRET}
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - keycloak
+
+  shop:
+    build: ./shop
+    environment:
+      CLIENT_SECRET: ${SHOP_CLIENT_SECRET}
+    ports:
+      - "127.0.0.1:3001:3001"
+    depends_on:
+      - keycloak
+
+  midpoint-db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: midpoint
+      POSTGRES_PASSWORD: ${MP_DB_PASSWORD}
+    volumes:
+      - midpoint_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U midpoint"]
+      interval: 5s
+      retries: 10
+
+  midpoint-init:
+    image: evolveum/midpoint:4.10.3
+    command:
+      - bash
+      - -c
+      - |
+        cd /opt/midpoint
+        bin/midpoint.sh init-native
+        bin/ninja.sh -B info >/dev/null 2>/tmp/ninja.log
+        if grep -q ERROR /tmp/ninja.log; then
+          bin/ninja.sh run-sql --create --mode REPOSITORY
+          bin/ninja.sh run-sql --create --mode AUDIT
+        else
+          echo "Database already initialized"
+        fi
+    environment: &midpoint-env
+      MP_SET_midpoint_repository_jdbcUsername: midpoint
+      MP_SET_midpoint_repository_jdbcPassword: ${MP_DB_PASSWORD}
+      MP_SET_midpoint_repository_jdbcUrl: jdbc:postgresql://midpoint-db:5432/midpoint
+      MP_SET_midpoint_repository_database: postgresql
+      MP_INIT_CFG: /opt/midpoint/var
+    volumes:
+      - midpoint_home:/opt/midpoint/var
+    depends_on:
+      midpoint-db:
+        condition: service_healthy
+
+  midpoint:
+    image: evolveum/midpoint:4.10.3
+    environment:
+      <<: *midpoint-env
+      MP_SET_midpoint_administrator_initialPassword: ${MP_ADMIN_PASSWORD}
+      MP_UNSET_midpoint_repository_hibernateHbm2ddl: "1"
+      MP_NO_ENV_COMPAT: "1"
+      MP_MEM_INIT: 1024m
+      MP_MEM_MAX: 2048m
+    ports:
+      - "127.0.0.1:3002:8080"
+    volumes:
+      - midpoint_home:/opt/midpoint/var
+      - ./hr:/opt/hr
+    depends_on:
+      midpoint-init:
+        condition: service_completed_successfully
+
+volumes:
+  keycloak_data:
+  ldap_data:
+  ldap_config:
+  midpoint_db:
+  midpoint_home:

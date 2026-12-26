@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AtlasShop: review of every role that was given by hand (not by the HR rules) -->
+<accessCertificationDefinition xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+        xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        oid="a71a5000-0000-4000-8000-000000000401">
+    <name>Review of extra access</name>
+    <description>Checks if the roles given by hand are still needed. Roles that come from the job title are not included.</description>
+    <handlerUri>http://midpoint.evolveum.com/xml/ns/public/certification/handlers-3#direct-assignment</handlerUri>
+    <ownerRef oid="00000000-0000-0000-0000-000000000002" type="UserType"/>
+    <scopeDefinition xsi:type="AccessCertificationAssignmentReviewScopeType">
+        <objectType>UserType</objectType>
+        <searchFilter>
+            <q:text>name != "administrator"</q:text>
+        </searchFilter>
+        <itemSelectionExpression>
+            <script>
+                <code>!assignment.subtype.contains('hr-job')</code>
+            </script>
+        </itemSelectionExpression>
+        <includeAssignments>true</includeAssignments>
+        <includeInducements>false</includeInducements>
+        <includeRoles>true</includeRoles>
+        <includeOrgs>false</includeOrgs>
+        <includeResources>false</includeResources>
+        <includeServices>false</includeServices>
+        <includeUsers>false</includeUsers>
+        <includePolicies>false</includePolicies>
+    </scopeDefinition>
+    <remediationDefinition>
+        <style>automated</style>
+    </remediationDefinition>
+    <stageDefinition>
+        <number>1</number>
+        <name>Manager review</name>
+        <duration>P14D</duration>
+        <reviewerSpecification>
+            <defaultReviewerRef oid="00000000-0000-0000-0000-000000000002" type="UserType"/>
+        </reviewerSpecification>
+    </stageDefinition>
+</accessCertificationDefinition>

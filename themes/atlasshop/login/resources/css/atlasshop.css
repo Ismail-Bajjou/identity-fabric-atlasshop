@@ -1,0 +1,28 @@
+/* AtlasShop login pages: colours and layout only, the login logic is Keycloak's own */
+@font-face{font-family:Kufi;src:url(display.woff2) format("woff2");font-display:swap;font-weight:600}
+@font-face{font-family:Readex;src:url(text.woff2) format("woff2");font-display:swap;font-weight:160 700}
+:root{--main:#3a3fd0;--ink:#1b1b5e;--accent:#ffd23f;--soft:#eef0fb;--edge:#8a8dc4;--wall:#2a2ea6 url(../img/wall.svg) center/cover;--mark:url(../img/icon.svg);
+--pf-v5-global--FontFamily--text:Readex,system-ui,sans-serif;--pf-v5-global--FontFamily--heading:Kufi,Readex,sans-serif;--pf-v5-global--primary-color--100:var(--main);--pf-v5-global--primary-color--200:var(--ink);--pf-v5-global--link--Color:var(--main);--pf-v5-global--link--Color--hover:var(--ink);--pf-v5-global--Color--100:var(--ink)}
+.login-pf body{background:#fff;color:var(--ink);font-family:Readex,system-ui,sans-serif;height:auto;min-height:100vh}
+.login-pf body::before{content:"";position:fixed;inset:0 52% 0 0;background:var(--wall)}
+.pf-v5-c-login{min-height:100vh;margin-left:48%;padding:40px clamp(24px,5vw,80px);display:flex;align-items:center;background:#fff}
+.pf-v5-c-login__container{display:block;width:100%;max-width:480px;margin:0;padding:0}
+.pf-v5-c-login__header{padding:0;margin:0 0 34px}
+#kc-header-wrapper{display:flex;align-items:center;gap:12px;font:600 26px/1.2 Kufi,Readex,sans-serif;word-spacing:.14em;letter-spacing:0;text-transform:none;text-align:left;color:var(--ink)!important}
+#kc-header-wrapper::before{content:"";width:36px;height:36px;flex:none;background:var(--mark) center/contain no-repeat}
+.pf-v5-c-login__main{background:none;box-shadow:none;margin:0}
+.pf-v5-c-login__main-header{border:0;padding:0 0 22px}.pf-v5-c-login__main-body,.pf-v5-c-login__main-footer{padding-inline:0}
+#kc-page-title{font:600 38px/1.12 Kufi,Readex,sans-serif;word-spacing:.14em;color:var(--ink);text-wrap:balance}
+.pf-v5-c-form__label-text{font-weight:500;color:var(--ink)}
+.pf-v5-c-form-control{--pf-v5-c-form-control--before--BorderWidth:0;--pf-v5-c-form-control--after--BorderBottomWidth:0;border:1px solid var(--edge);border-radius:6px;background:#fff;overflow:hidden}
+.pf-v5-c-form-control::before,.pf-v5-c-form-control::after{border:0!important}
+.pf-v5-c-form-control>input{padding:11px 12px;color:var(--ink);outline:0}.pf-v5-c-form-control:focus-within{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--ink)}
+.pf-v5-c-input-group{gap:8px}.pf-v5-c-button.pf-m-control{height:100%;border-radius:6px;border:1px solid var(--edge);color:var(--ink);background:#fff}.pf-v5-c-button.pf-m-control::after{border:0}
+.pf-v5-c-button.pf-m-primary{border-radius:6px;padding:12px 20px;font-weight:600;background:var(--main);color:#fff}.pf-v5-c-button.pf-m-primary:hover{background:var(--ink)}
+.pf-v5-c-button.pf-m-secondary,.pf-v5-c-button.pf-m-tertiary{border-radius:6px;padding:11px 16px;color:var(--ink);background:var(--soft)}.pf-v5-c-button.pf-m-secondary::after,.pf-v5-c-button.pf-m-tertiary::after{border:0}
+.pf-v5-c-button.pf-m-tertiary:hover,.pf-v5-c-button.pf-m-secondary:hover{background:var(--ink);color:#fff}
+.pf-v5-c-button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pf-v5-c-login__main-footer-band{background:none;padding-inline:0;text-align:left}
+#kc-social-providers .pf-v5-l-grid{grid-template-columns:1fr;display:grid;gap:10px}#kc-social-providers .pf-v5-l-grid>*{grid-column:auto}
+.pf-v5-c-alert{border-radius:6px}
+@media(max-width:820px){.login-pf body::before{inset:0 0 auto 0;height:120px;position:absolute}.pf-v5-c-login{margin:120px 0 0;min-height:0;padding:32px 22px;align-items:start}}

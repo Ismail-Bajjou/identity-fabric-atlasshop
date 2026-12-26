@@ -1,0 +1,10 @@
+dn: uid=s.alami,ou=people,dc=atlasshop,dc=test
+objectClass: inetOrgPerson
+uid: s.alami
+cn: Salma Alami
+givenName: Salma
+sn: Alami
+mail: s.alami@atlasshop.test
+employeeNumber: 1001
+departmentNumber: HR
+title: HR Officer
