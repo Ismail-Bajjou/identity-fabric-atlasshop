@@ -45,12 +45,15 @@ Les règles midPoint sont écrites en XML et **[expliquées une par une ici](mid
 | Approbation | Un accès exceptionnel exige un accord | [sales-approval.xml](midpoint/sales-approval.xml) |
 | Revue des accès | Un accès devenu inutile est retiré | [access-review.xml](midpoint/access-review.xml) |
 
+La configuration de la connexion est **[expliquée ici](keycloak/README.md)** : second facteur obligatoire, lecture de l'annuaire, partenaire en OIDC et SAML, blocage des attaques, journaux.
+
 ## Contenu du dépôt
 
 | Dossier | Contenu |
 |---|---|
 | `portal/`, `shop/` | Portail des employés et boutique (Node.js, Express) |
 | `themes/` | Pages de connexion Keycloak pour AtlasShop et TransExpress |
+| `keycloak/` | Export des trois realms, sans secrets ni utilisateurs |
 | `midpoint/` | Ressources, rôles et règles à importer dans midPoint |
 | `ldap/` | Structure de l'annuaire et groupes |
 | `hr/` | Fichier RH fictif |
@@ -68,15 +71,7 @@ Prérequis : Docker avec Compose, et environ 8 Go de mémoire pour les conteneur
    ```
 
 3. Charger l'annuaire avec les fichiers de `ldap/`, dans cet ordre : `structure.ldif`, `test-user.ldif`, `groups.ldif`.
-4. Configurer Keycloak (`http://localhost:8080`). **Cette configuration n'est pas incluse dans le dépôt** et se fait à la main :
-
-   | Realm | À configurer |
-   |---|---|
-   | `corp` | Fournisseur LDAP en lecture seule, mapper de rôles, flux avec OTP obligatoire, client `employee-portal`, fournisseurs `transexpress` et `transexpress-saml`, thème `atlasshop` |
-   | `customers` | Inscription, vérification de l'adresse, SMTP `mailpit:1025`, client `shop`, thème `atlasshop` |
-   | `partner` | Utilisateurs du partenaire, client `atlasshop`, client SAML, thème `transexpress` |
-
-   Reporter ensuite les secrets des clients `employee-portal` et `shop` dans `.env`, puis relancer `docker compose up -d`.
+4. Importer les trois realms dans Keycloak (`http://localhost:8080`), puis renouveler les secrets : les étapes sont décrites dans [keycloak/README.md](keycloak/README.md). Relancer ensuite `docker compose up -d`.
 5. Dans midPoint (`http://localhost:3002/midpoint`), importer les fichiers de `midpoint/` dans cet ordre, en cochant *Overwrite existing object* :
    `hr-resource`, `ldap-resource`, `roles-and-rules`, `separation-of-duties`, `sales-approval`, `access-review`, `hr-sync-task`.
    Avant l'import, remplacer `PUT_LDAP_PASSWORD_HERE` dans une **copie** nommée `ldap-resource-local.xml`, qui est ignorée par Git.
